@@ -1563,6 +1563,19 @@ img {
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+.side-block__hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-3);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+.side-block__hint i {
+  flex: none;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
 .tip-card {
   display: flex;
   gap: 10px;
@@ -1945,6 +1958,19 @@ img {
   flex: none;
   color: var(--accent);
   font-size: 0.85rem;
+}
+.stage-footer__touch {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.stage-footer__touch i {
+  flex: none;
+  color: var(--accent);
+  font-size: 0.9rem;
 }
 .stage-footer__keys {
   display: flex;
@@ -2584,11 +2610,19 @@ img {
   }
   .game-side {
     order: 2;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     padding-top: 0;
   }
   .game-side__intro {
     display: none;
+  }
+  .side-block--controls .side-block__hint--keys {
+    display: none;
+  }
+  .side-block--controls .side-block__hint--touch {
+    display: flex;
   }
   .side-block--tip {
     min-width: 0;
@@ -2628,6 +2662,18 @@ img {
   }
   .page-sub {
     font-size: 0.87rem;
+  }
+  .side-block--controls {
+    display: none;
+  }
+  .stage-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+  .stage-footer__touch {
+    display: inline-flex;
   }
   .stage-footer__keys {
     display: none;
@@ -3254,6 +3300,12 @@ body[data-screen="game"] .game-side__desc {
 body[data-screen="game"] .side-block__label {
   color: color-mix(in srgb, var(--phase-accent) 38%, #829e8d);
 }
+body[data-screen="game"] .side-block__hint {
+  color: color-mix(in srgb, var(--phase-accent) 22%, #829e8d);
+}
+body[data-screen="game"] .side-block__hint i {
+  color: var(--phase-accent);
+}
 body[data-screen="game"] .tip-card {
   border-color: var(--phase-board-border);
   background: color-mix(in srgb, var(--phase-board-bg) 56%, transparent);
@@ -3389,8 +3441,12 @@ body[data-screen="game"] .btn--ghost:active {
 body[data-screen="game"] .stage-footer {
   color: color-mix(in srgb, var(--phase-accent) 22%, #829e8d);
 }
-body[data-screen="game"] .stage-footer__note i {
+body[data-screen="game"] .stage-footer__note i,
+body[data-screen="game"] .stage-footer__touch i {
   color: var(--phase-accent);
+}
+body[data-screen="game"] .stage-footer__touch {
+  color: color-mix(in srgb, var(--phase-accent) 24%, #cfe2d4);
 }
 body[data-screen="game"] .stage-footer__keys kbd {
   border-color: color-mix(in srgb, var(--phase-accent) 22%, transparent);
