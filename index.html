@@ -1,32 +1,578 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Snake Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#04110c">
+  <meta name="description" content="Jogo da Cobrinha: o arcade clássico renovado com seis fases, recordes, estrelas e controles para teclado e toque.">
+  <title>Jogo da Cobrinha — Arcade na Selva</title>
+  <link rel="icon" type="image/png" href="assets/snake-3d.png">
+  <link rel="stylesheet" href="assets/vendor/phosphor/regular.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/fill.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/bold.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>🐍 Jogo da Cobrinha</h1>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
-  <canvas id="gameCanvas" width="400" height="400"></canvas>
-
-  <div id="gameOverMessage" class="hidden">
-    <p>☠️ Game Over!</p>
-    <p id="finalScore"></p>
-    <button onclick="resetGame()">🔁 Jogar novamente</button>
+  <div class="bg" aria-hidden="true">
+    <div class="bg__glow bg__glow--a"></div>
+    <div class="bg__glow bg__glow--b"></div>
+    <div class="bg__glow bg__glow--c"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__grain"></div>
   </div>
 
-  <div id="mobile-controls">
-    <button id="up">⬆️</button>
-    <div>
-      <button id="left">⬅️</button>
-      <button id="down">⬇️</button>
-      <button id="right">➡️</button>
+  <div class="app" id="app">
+
+    <header class="topbar">
+      <button class="brand" type="button" data-nav="home">
+        <span class="brand__mark">
+          <img src="assets/snake-3d.png" alt="" width="40" height="40">
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Cobrinha</span>
+          <span class="brand__tag">Arcade · v2.0</span>
+        </span>
+        <span class="sr-only">— voltar ao início</span>
+      </button>
+
+      <div class="topbar__right">
+        <span class="topbar__status" id="topbar-status">
+          <span class="topbar__dot" aria-hidden="true"></span>
+          <span id="topbar-status-text">Pronto para jogar</span>
+        </span>
+        <button class="icon-btn" type="button" data-action="sound" id="sound-btn" aria-label="Desativar som" title="Som ligado">
+          <i class="ph-fill ph-speaker-high" id="sound-icon" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn" type="button" data-action="fullscreen" id="fullscreen-btn" aria-label="Entrar em tela cheia" title="Tela cheia">
+          <i class="ph-bold ph-arrows-out" id="fullscreen-icon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+
+      <!-- ============ TELA INICIAL ============ -->
+      <section class="screen screen--home" data-screen="home" aria-labelledby="home-title">
+        <div class="home-grid">
+
+          <div class="hero">
+            <div class="hero__lockup">
+              <div class="hero__art" aria-hidden="true">
+                <span class="hero__ring hero__ring--outer"></span>
+                <span class="hero__ring hero__ring--inner"></span>
+                <span class="hero__halo"></span>
+                <img class="hero__mascot" src="assets/snake-3d.png" alt="" width="240" height="240">
+                <img class="hero__apple" src="assets/apple-3d.png" alt="" width="48" height="48">
+                <i class="ph-fill ph-sparkle hero__spark hero__spark--a"></i>
+                <i class="ph-fill ph-sparkle hero__spark hero__spark--b"></i>
+              </div>
+              <div class="hero__wordmark">
+                <p class="logo__top"><span></span>Jogo da<span></span></p>
+                <h1 class="logo" id="home-title">
+                  <span class="logo__line">Cobrinha</span>
+                </h1>
+              </div>
+            </div>
+
+            <p class="hero__tagline">Coma, cresça e não se toque<span aria-hidden="true">.</span></p>
+
+            <div class="hero__actions">
+              <button class="btn btn--primary btn--hero" type="button" data-action="quick-play">
+                <i class="ph-fill ph-play" aria-hidden="true"></i>
+                <span>Novo jogo</span>
+              </button>
+              <button class="btn btn--ghost btn--help" type="button" data-nav="phases">
+                <i class="ph-fill ph-map-trifold" aria-hidden="true"></i>
+                <span>Escolher fase</span>
+              </button>
+            </div>
+
+            <nav class="quick-grid" aria-label="Menu principal">
+              <button class="quick-card" type="button" data-nav="phases">
+                <span class="quick-card__icon"><i class="ph-fill ph-map-trifold" aria-hidden="true"></i></span>
+                <span class="quick-card__copy">
+                  <strong>Fases</strong>
+                  <small>6 desafios na selva</small>
+                </span>
+                <i class="ph-bold ph-caret-right quick-card__arrow" aria-hidden="true"></i>
+              </button>
+              <button class="quick-card" type="button" data-nav="records">
+                <span class="quick-card__icon"><i class="ph-fill ph-trophy" aria-hidden="true"></i></span>
+                <span class="quick-card__copy">
+                  <strong>Recordes</strong>
+                  <small>Seus melhores placares</small>
+                </span>
+                <i class="ph-bold ph-caret-right quick-card__arrow" aria-hidden="true"></i>
+              </button>
+              <button class="quick-card" type="button" data-nav="settings">
+                <span class="quick-card__icon"><i class="ph-fill ph-gear-six" aria-hidden="true"></i></span>
+                <span class="quick-card__copy">
+                  <strong>Configurações</strong>
+                  <small>Som, tela e preferências</small>
+                </span>
+                <i class="ph-bold ph-caret-right quick-card__arrow" aria-hidden="true"></i>
+              </button>
+            </nav>
+
+            <p class="hero__hint">
+              <i class="ph-bold ph-keyboard" aria-hidden="true"></i>
+              <span>Setas ou WASD no teclado</span>
+              <span class="hero__hint-sep" aria-hidden="true"></span>
+              <i class="ph-bold ph-hand-swipe-right" aria-hidden="true"></i>
+              <span>Deslize na tela</span>
+            </p>
+          </div>
+
+          <aside class="home-side" aria-label="Painel da sua jornada">
+            <div class="panel journey">
+              <header class="journey__head">
+                <div>
+                  <p class="kicker">Temporada 01</p>
+                  <h2 class="journey__title">Sua jornada</h2>
+                </div>
+                <span class="chip chip--lime" id="home-progress-label">0 de 6 fases</span>
+              </header>
+
+              <div class="phase-path" id="home-phase-path" role="group" aria-label="Mapa das fases"></div>
+
+              <div class="now-card">
+                <div class="now-card__copy">
+                  <p class="kicker" id="home-current-kicker">Fase atual</p>
+                  <div class="now-card__title-row">
+                    <h3 id="home-current-name">Clareira</h3>
+                    <span class="chip chip--glass" id="home-current-chip">Fase 1 de 6</span>
+                  </div>
+                  <p class="now-card__desc" id="home-current-desc">Um começo calmo, com espaço de sobra para pegar o ritmo.</p>
+                  <dl class="now-card__meta">
+                    <div>
+                      <dt>Meta</dt>
+                      <dd id="home-current-target">20 maçãs</dd>
+                    </div>
+                    <div>
+                      <dt>Ritmo</dt>
+                      <dd id="home-current-pace">Tranquilo</dd>
+                    </div>
+                    <div>
+                      <dt>Seu recorde</dt>
+                      <dd id="home-current-best">0 pts</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="now-card__visual">
+                  <canvas id="home-preview-canvas" width="440" height="440" aria-hidden="true"></canvas>
+                  <span class="now-card__stars" id="home-current-stars">
+                    <i class="ph-fill ph-star" aria-hidden="true"></i>
+                    <span>0/3</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="home-stats">
+                <div class="stat-card">
+                  <span class="stat-card__icon"><i class="ph-fill ph-trophy" aria-hidden="true"></i></span>
+                  <div class="stat-card__copy">
+                    <span class="stat-card__label">Recorde geral</span>
+                    <strong class="stat-card__value" id="home-record">0</strong>
+                    <span class="stat-card__unit">pontos</span>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-card__icon"><i class="ph-fill ph-flag-checkered" aria-hidden="true"></i></span>
+                  <div class="stat-card__copy">
+                    <span class="stat-card__label">Fases concluídas</span>
+                    <strong class="stat-card__value" id="home-completed">0</strong>
+                    <span class="stat-card__unit">de 6</span>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-card__icon"><i class="ph-fill ph-leaf" aria-hidden="true"></i></span>
+                  <div class="stat-card__copy">
+                    <span class="stat-card__label">Maçãs devoradas</span>
+                    <strong class="stat-card__value" id="home-apples">0</strong>
+                    <span class="stat-card__unit">no total</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ FASES ============ -->
+      <section class="screen screen--phases" data-screen="phases" aria-labelledby="phases-title" hidden>
+        <header class="page-head">
+          <button class="icon-btn icon-btn--soft" type="button" data-nav="home" aria-label="Voltar ao início">
+            <i class="ph-bold ph-arrow-left" aria-hidden="true"></i>
+          </button>
+          <div class="page-head__copy">
+            <p class="kicker">Temporada 01</p>
+            <h2 class="page-title" id="phases-title" tabindex="-1">Escolha sua fase</h2>
+            <p class="page-sub">Cada clareira guarda um novo ritmo. Conclua uma para abrir a próxima.</p>
+          </div>
+          <div class="progress-ring" id="phases-ring" role="img" aria-label="0 de 6 fases concluídas">
+            <span class="progress-ring__label" id="phases-ring-label">0/6</span>
+          </div>
+        </header>
+
+        <div class="phase-grid" id="phase-grid"></div>
+
+        <div class="screen-note">
+          <span class="screen-note__icon"><i class="ph-fill ph-lightbulb" aria-hidden="true"></i></span>
+          <p id="phases-note">A Fase 1 está esperando por você.</p>
+        </div>
+      </section>
+
+      <!-- ============ JOGO ============ -->
+      <section class="screen screen--game" data-screen="game" aria-labelledby="game-side-name" hidden>
+        <div class="game-layout">
+
+          <aside class="game-side">
+            <div class="game-side__intro">
+              <div class="phase-emblem" aria-hidden="true">
+                <span class="phase-emblem__label">Fase</span>
+                <span class="phase-emblem__num" id="game-side-number">01</span>
+              </div>
+              <h2 class="game-side__name" id="game-side-name">Clareira</h2>
+              <p class="game-side__desc" id="game-side-desc">Um começo calmo, com espaço de sobra para pegar o ritmo.</p>
+              <div class="game-side__tags">
+                <span class="chip chip--glass" id="game-side-pace">Tranquilo</span>
+                <span class="chip chip--glass" id="game-side-target">20 maçãs</span>
+              </div>
+            </div>
+
+            <div class="side-block">
+              <p class="side-block__label">Direção</p>
+              <div class="dpad" role="group" aria-label="Controle direcional">
+                <button class="dpad__btn dpad__btn--up" type="button" data-dir="up" aria-label="Mover para cima">
+                  <i class="ph-bold ph-arrow-up" aria-hidden="true"></i>
+                </button>
+                <button class="dpad__btn dpad__btn--left" type="button" data-dir="left" aria-label="Mover para a esquerda">
+                  <i class="ph-bold ph-arrow-left" aria-hidden="true"></i>
+                </button>
+                <span class="dpad__core" aria-hidden="true"><i class="ph-fill ph-game-controller"></i></span>
+                <button class="dpad__btn dpad__btn--right" type="button" data-dir="right" aria-label="Mover para a direita">
+                  <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                </button>
+                <button class="dpad__btn dpad__btn--down" type="button" data-dir="down" aria-label="Mover para baixo">
+                  <i class="ph-bold ph-arrow-down" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="side-block__hint">Setas · WASD · deslize na tela</p>
+            </div>
+
+            <div class="side-block side-block--tip">
+              <p class="side-block__label">Dica da selva</p>
+              <div class="tip-card">
+                <span class="tip-card__icon"><i class="ph-fill ph-lightbulb" aria-hidden="true"></i></span>
+                <p id="game-tip">Pegue as maçãs em sequência: a cada quatro, uma pedra aparece no caminho.</p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="game-stage">
+            <div class="stage-top">
+              <button class="icon-btn icon-btn--soft" type="button" data-nav="phases" aria-label="Voltar para as fases">
+                <i class="ph-bold ph-arrow-left" aria-hidden="true"></i>
+              </button>
+              <div class="stage-top__title">
+                <span class="stage-top__eyebrow">Fase <span id="game-stage-index">01</span> de 06</span>
+                <strong id="game-stage-name">Clareira</strong>
+              </div>
+              <span class="chip chip--glass stage-top__best" id="game-best-chip">Melhor: 0 pts</span>
+              <button class="icon-btn stage-top__pause" type="button" data-action="toggle-pause" id="game-pause-btn" aria-label="Pausar jogo" title="Pausar (Esc)">
+                <i class="ph-fill ph-pause" id="game-pause-icon" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="hud" aria-label="Placar da partida">
+              <div class="hud__item hud__item--progress">
+                <div class="hud__row">
+                  <span class="hud__label"><span class="apple-dot" aria-hidden="true"></span> Maçãs</span>
+                  <strong class="hud__value"><span id="game-apples">0</span><span class="hud__muted">/<span id="game-target">20</span></span></strong>
+                </div>
+                <div class="hud__bar" role="progressbar" aria-label="Maçãs coletadas na fase" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="game-progress">
+                  <span class="hud__bar-fill" id="game-progress-fill"></span>
+                </div>
+              </div>
+              <div class="hud__item">
+                <span class="hud__label"><i class="ph-fill ph-star" aria-hidden="true"></i> Score</span>
+                <strong class="hud__value" id="game-score">0</strong>
+              </div>
+              <div class="hud__item">
+                <span class="hud__label"><i class="ph-fill ph-trophy" aria-hidden="true"></i> Recorde</span>
+                <strong class="hud__value" id="game-record">0</strong>
+              </div>
+            </div>
+
+            <div class="board-frame" id="board-frame">
+              <canvas id="game-canvas" width="600" height="600" tabindex="-1" role="img" aria-label="Tabuleiro do jogo da cobrinha"></canvas>
+
+              <div class="board-overlay" id="game-overlay" data-state="ready">
+                <div class="overlay-card" role="dialog" aria-labelledby="overlay-title" aria-describedby="overlay-text">
+                  <span class="overlay-card__icon"><i class="ph-fill ph-play" id="overlay-icon" aria-hidden="true"></i></span>
+                  <p class="kicker" id="overlay-kicker">Fase 01</p>
+                  <h3 id="overlay-title">Clareira</h3>
+                  <p class="overlay-card__text" id="overlay-text">Colete 20 maçãs para liberar a próxima fase. Depois continue até preencher o tabuleiro.</p>
+
+                  <div class="overlay-stars" id="overlay-stars" role="img" aria-label="0 de 3 estrelas" hidden>
+                    <i class="ph-fill ph-star" data-overlay-star="0" aria-hidden="true"></i>
+                    <i class="ph-fill ph-star" data-overlay-star="1" aria-hidden="true"></i>
+                    <i class="ph-fill ph-star" data-overlay-star="2" aria-hidden="true"></i>
+                  </div>
+
+                  <dl class="overlay-result" id="overlay-result" hidden>
+                    <div>
+                      <dt>Pontuação</dt>
+                      <dd id="overlay-score">0</dd>
+                    </div>
+                    <div>
+                      <dt>Tempo</dt>
+                      <dd id="overlay-time">0:00</dd>
+                    </div>
+                  </dl>
+
+                  <div class="overlay-actions">
+                    <button class="btn btn--primary" type="button" id="overlay-primary" data-overlay-action="start">
+                      <i class="ph-fill ph-play" id="overlay-primary-icon" aria-hidden="true"></i>
+                      <span id="overlay-primary-label">Começar</span>
+                    </button>
+                    <button class="btn btn--ghost" type="button" id="overlay-secondary" data-overlay-action="restart" hidden>
+                      <i class="ph-fill ph-arrow-counter-clockwise" id="overlay-secondary-icon" aria-hidden="true"></i>
+                      <span id="overlay-secondary-label">Reiniciar</span>
+                    </button>
+                  </div>
+                  <p class="overlay-hint" id="overlay-hint">ou pressione uma seta para começar</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-footer">
+              <p class="stage-footer__note">
+                <i class="ph-fill ph-info" aria-hidden="true"></i>
+                <span id="game-footer-note">Meta: 20 maçãs para liberar a próxima fase.</span>
+              </p>
+              <div class="stage-footer__keys" aria-hidden="true">
+                <span><kbd>Espaço</kbd> pausa</span>
+                <span><kbd>Esc</kbd> menu de pausa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="sr-only" id="game-live" aria-live="polite"></p>
+      </section>
+
+      <!-- ============ RECORDES ============ -->
+      <section class="screen screen--records" data-screen="records" aria-labelledby="records-title" hidden>
+        <header class="page-head">
+          <button class="icon-btn icon-btn--soft" type="button" data-nav="home" aria-label="Voltar ao início">
+            <i class="ph-bold ph-arrow-left" aria-hidden="true"></i>
+          </button>
+          <div class="page-head__copy">
+            <p class="kicker">Sala de troféus</p>
+            <h2 class="page-title" id="records-title" tabindex="-1">Seus recordes</h2>
+            <p class="page-sub">Cada maçã conta. Veja até onde você já levou a cobrinha.</p>
+          </div>
+        </header>
+
+        <div class="records-layout">
+          <div class="records-top">
+            <section class="record-hero" aria-label="Recorde geral">
+              <div class="record-hero__copy">
+                <p class="kicker">Recorde geral</p>
+                <p class="record-hero__score"><strong id="records-best">0</strong><span>pts</span></p>
+                <p class="record-hero__label" id="records-best-label">Jogue a primeira fase para estrear o placar.</p>
+                <div class="record-hero__stars" id="records-best-stars" aria-hidden="true"></div>
+              </div>
+              <img class="record-hero__art" src="assets/trophy-3d.png" alt="" width="190" height="190">
+            </section>
+
+            <div class="summary-grid">
+              <div class="summary-card">
+                <span class="summary-card__icon"><i class="ph-fill ph-leaf" aria-hidden="true"></i></span>
+                <div>
+                  <span class="summary-card__label">Maçãs devoradas</span>
+                  <strong class="summary-card__value" id="records-apples">0</strong>
+                </div>
+              </div>
+              <div class="summary-card">
+                <span class="summary-card__icon"><i class="ph-fill ph-game-controller" aria-hidden="true"></i></span>
+                <div>
+                  <span class="summary-card__label">Partidas iniciadas</span>
+                  <strong class="summary-card__value" id="records-games">0</strong>
+                </div>
+              </div>
+              <div class="summary-card">
+                <span class="summary-card__icon"><i class="ph-fill ph-flag-checkered" aria-hidden="true"></i></span>
+                <div>
+                  <span class="summary-card__label">Fases concluídas</span>
+                  <strong class="summary-card__value" id="records-completed">0<span class="summary-card__muted">/6</span></strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="records-panel" aria-labelledby="records-list-title">
+            <header class="records-panel__head">
+              <div>
+                <p class="kicker">Por fase</p>
+                <h3 id="records-list-title">Placar da temporada</h3>
+              </div>
+              <span class="chip chip--glass" id="records-count-chip">0 de 6 concluídas</span>
+            </header>
+            <div class="records-list" id="records-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============ CONFIGURAÇÕES ============ -->
+      <section class="screen screen--settings" data-screen="settings" aria-labelledby="settings-title" hidden>
+        <header class="page-head">
+          <button class="icon-btn icon-btn--soft" type="button" data-nav="home" aria-label="Voltar ao início">
+            <i class="ph-bold ph-arrow-left" aria-hidden="true"></i>
+          </button>
+          <div class="page-head__copy">
+            <p class="kicker">Do seu jeito</p>
+            <h2 class="page-title" id="settings-title" tabindex="-1">Configurações</h2>
+            <p class="page-sub">Ajuste o som, a tela e o ritmo da sua jornada. Tudo fica salvo neste navegador.</p>
+          </div>
+        </header>
+
+        <div class="settings-grid">
+          <section class="settings-card" aria-labelledby="settings-play-title">
+            <header class="settings-card__head">
+              <span class="settings-card__icon"><i class="ph-fill ph-game-controller" aria-hidden="true"></i></span>
+              <div>
+                <h3 id="settings-play-title">Jogabilidade</h3>
+                <p>Som e resposta tátil durante a partida.</p>
+              </div>
+            </header>
+            <label class="setting-row">
+              <span class="setting-row__copy">
+                <strong>Efeitos sonoros</strong>
+                <small>Cliques, maçãs, pausa e vitória.</small>
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="setting-sound" data-setting="sound" role="switch">
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              </span>
+            </label>
+            <label class="setting-row">
+              <span class="setting-row__copy">
+                <strong>Vibração</strong>
+                <small>Toque curto ao comer e ao perder. Disponível em celulares compatíveis.</small>
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="setting-haptics" data-setting="haptics" role="switch">
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              </span>
+            </label>
+          </section>
+
+          <section class="settings-card" aria-labelledby="settings-screen-title">
+            <header class="settings-card__head">
+              <span class="settings-card__icon"><i class="ph-fill ph-eye" aria-hidden="true"></i></span>
+              <div>
+                <h3 id="settings-screen-title">Tela e acessibilidade</h3>
+                <p>Deixe o tabuleiro do seu jeito.</p>
+              </div>
+            </header>
+            <label class="setting-row">
+              <span class="setting-row__copy">
+                <strong>Grade reforçada</strong>
+                <small>Linhas mais visíveis entre as casas do tabuleiro.</small>
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="setting-grid" data-setting="grid" role="switch">
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              </span>
+            </label>
+            <label class="setting-row">
+              <span class="setting-row__copy">
+                <strong>Reduzir movimentos</strong>
+                <small>Desliga pulos, tremor de tela e animações decorativas.</small>
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="setting-motion" data-setting="reduceMotion" role="switch">
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              </span>
+            </label>
+            <div class="setting-row setting-row--action">
+              <span class="setting-row__copy">
+                <strong>Tela cheia</strong>
+                <small>Mais imersão, menos distração ao redor.</small>
+              </span>
+              <button class="btn btn--soft btn--sm" type="button" data-action="fullscreen">
+                <i class="ph-bold ph-arrows-out" id="settings-fullscreen-icon" aria-hidden="true"></i>
+                <span id="settings-fullscreen-label">Entrar em tela cheia</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="settings-card settings-card--wide" aria-labelledby="settings-progress-title">
+            <header class="settings-card__head">
+              <span class="settings-card__icon"><i class="ph-fill ph-lock-simple-open" aria-hidden="true"></i></span>
+              <div>
+                <h3 id="settings-progress-title">Progresso</h3>
+                <p>Controle o que fica salvo neste navegador.</p>
+              </div>
+            </header>
+            <label class="setting-row">
+              <span class="setting-row__copy">
+                <strong>Modo livre</strong>
+                <small>Libera as seis fases na hora, sem precisar concluir a anterior. Estrelas e recordes continuam valendo.</small>
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="setting-free" data-setting="freeMode" role="switch">
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              </span>
+            </label>
+            <div class="setting-row setting-row--action">
+              <span class="setting-row__copy">
+                <strong>Apagar progresso</strong>
+                <small>Remove recordes, estrelas, maçãs e fases concluídas. As preferências desta tela são mantidas.</small>
+              </span>
+              <button class="btn btn--danger btn--sm" type="button" data-action="reset-progress">
+                <i class="ph-bold ph-trash" aria-hidden="true"></i>
+                <span>Apagar progresso</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="about-strip" aria-label="Sobre o jogo">
+            <img src="assets/snake-3d.png" alt="" width="56" height="56">
+            <div>
+              <strong>Jogo da Cobrinha · Arcade na Selva</strong>
+              <p>Uma releitura do clássico que nasceu no DevClub: seis fases, ritmo crescente e a mesma regra de sempre — coma, cresça e não se toque.</p>
+            </div>
+            <span class="chip chip--glass">Versão 2.0</span>
+          </section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text" hidden>
+    <div class="modal__backdrop" data-modal-action="cancel"></div>
+    <div class="modal__card">
+      <span class="modal__icon"><i class="ph-fill ph-warning-circle" aria-hidden="true"></i></span>
+      <h2 id="confirm-title">Apagar todo o progresso?</h2>
+      <p id="confirm-text">Recordes, estrelas, maçãs e fases concluídas serão removidos deste navegador. Não dá para desfazer.</p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-modal-action="cancel" id="confirm-cancel">Cancelar</button>
+        <button class="btn btn--danger" type="button" data-modal-action="confirm" id="confirm-accept">
+          <i class="ph-bold ph-trash" aria-hidden="true"></i>
+          <span>Apagar progresso</span>
+        </button>
+      </div>
     </div>
   </div>
 
   <script src="script.js"></script>
-</body
-
+</body>
+</html>
