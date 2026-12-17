@@ -13,13 +13,13 @@ Uma releitura moderna do clássico jogo da cobrinha, com visual inspirado em uma
 - **Tela de recordes** com placar detalhado por fase, tempo, estrelas e barra comparativa.
 - **Configurações**: efeitos sonoros, vibração, grade reforçada, reduzir movimentos, modo livre e tela cheia.
 - **Som sintetizado** via Web Audio (sem arquivos de áudio) e **vibração** em dispositivos compatíveis.
-- **Controles completos**: teclado (setas/WASD + Espaço/Esc), D-pad na tela e swipe no tabuleiro.
+- **Controles completos**: teclado (setas/WASD + Espaço/Esc) no computador e swipe direto no tabuleiro no celular.
 - **Acessibilidade e responsividade**: layout adaptado para desktop e celular, foco visível, regiões `aria-live`, respeito a `prefers-reduced-motion` e suporte a `prefers-reduced-transparency`.
 
 ## 🎮 Como jogar
 
 - **Teclado:** setas ou `W A S D` para mover; `Espaço` pausa/continua; `Esc` pausa ou volta às fases; `Enter` confirma.
-- **Toque/Mouse:** deslize sobre o tabuleiro ou use o D-pad na lateral/abaixo do jogo.
+- **Toque/Mouse:** deslize o dedo (ou o mouse) sobre o tabuleiro para mudar de direção.
 - Coma maçãs para bater a meta da fase (20 na primeira) antes de bater nas paredes, nos obstáculos ou no próprio corpo. A cada poucas maçãs (varia por fase), um novo obstáculo aparece no tabuleiro.
 - Depois de bater a meta, continue jogando: a fase só acaba quando você perder ou quando o tabuleiro ficar cheio e a cobra não puder mais andar.
 

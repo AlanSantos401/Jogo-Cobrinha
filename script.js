@@ -1658,7 +1658,7 @@
         stars: null,
         primary: { label: "Começar", icon: "ph-play", action: "start" },
         secondary: null,
-        hint: "ou pressione uma seta para começar",
+        hint: "ou pressione uma seta / deslize para começar",
       };
     }
 
@@ -2808,25 +2808,7 @@
     });
   }
 
-  function registerDirectionHandlers() {
-    document.querySelectorAll("[data-dir]").forEach((button) => {
-      const dir = button.dataset.dir;
-      if (!DIRS[dir]) return;
-
-      button.addEventListener("pointerdown", (event) => {
-        if (typeof event.button === "number" && event.button !== 0) return;
-        event.preventDefault();
-        button.classList.add("is-pressed");
-        window.setTimeout(() => button.classList.remove("is-pressed"), 140);
-        if (currentScreen === "game") handleDirectionInput(dir);
-      });
-
-      button.addEventListener("click", (event) => {
-        if (event.detail !== 0) return;
-        if (currentScreen === "game") handleDirectionInput(dir);
-      });
-    });
-
+  function registerSwipeHandlers() {
     const frame = el("board-frame");
     if (frame) {
       frame.addEventListener("pointerdown", (event) => {
@@ -2966,7 +2948,7 @@
     renderAll();
     registerClickHandlers();
     registerSettingHandlers();
-    registerDirectionHandlers();
+    registerSwipeHandlers();
     registerKeyboardHandler();
     registerSystemHandlers();
   }
