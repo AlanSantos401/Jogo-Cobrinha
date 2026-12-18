@@ -1583,8 +1583,8 @@ img {
 /* O D-pad aparece apenas no layout de celular/tablet; no computador valem teclado e mouse. */
 .dpad {
   display: none;
-  grid-template-columns: repeat(3, 56px);
-  grid-template-rows: repeat(2, 56px);
+  grid-template-columns: repeat(3, 60px);
+  grid-template-rows: repeat(2, 60px);
   justify-content: space-between;
   align-items: center;
   gap: 8px 0;
@@ -1595,13 +1595,13 @@ img {
 .dpad__btn {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   border: 1px solid rgba(206, 255, 176, 0.4);
-  border-radius: 18px;
+  border-radius: 19px;
   background: linear-gradient(180deg, rgba(19, 58, 38, 0.72), rgba(6, 26, 16, 0.84));
   color: #f4fff7;
-  font-size: 1.45rem;
+  font-size: 1.55rem;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     0 0 20px -4px rgba(185, 255, 92, 0.6),
@@ -2746,19 +2746,19 @@ img {
   }
   .board-frame {
     width: 100%;
-    max-width: min(100%, max(240px, calc(100dvh - 364px - env(safe-area-inset-bottom, 0px))));
+    max-width: min(100%, max(240px, calc(100dvh - 376px - env(safe-area-inset-bottom, 0px))));
     margin-inline: auto;
   }
   .dpad {
-    grid-template-columns: repeat(3, 54px);
-    grid-template-rows: repeat(2, 54px);
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(2, 60px);
     gap: 8px 0;
   }
   .dpad__btn {
-    width: 54px;
-    height: 54px;
-    border-radius: 17px;
-    font-size: 1.4rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 19px;
+    font-size: 1.55rem;
   }
 }
 
