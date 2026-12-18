@@ -2808,7 +2808,25 @@
     });
   }
 
-  function registerSwipeHandlers() {
+  function registerControlHandlers() {
+    document.querySelectorAll("[data-dir]").forEach((button) => {
+      const dir = button.dataset.dir;
+      if (!DIRS[dir]) return;
+
+      button.addEventListener("pointerdown", (event) => {
+        if (typeof event.button === "number" && event.button !== 0) return;
+        event.preventDefault();
+        button.classList.add("is-pressed");
+        window.setTimeout(() => button.classList.remove("is-pressed"), 140);
+        if (currentScreen === "game") handleDirectionInput(dir);
+      });
+
+      button.addEventListener("click", (event) => {
+        if (event.detail !== 0) return;
+        if (currentScreen === "game") handleDirectionInput(dir);
+      });
+    });
+
     const frame = el("board-frame");
     if (frame) {
       frame.addEventListener("pointerdown", (event) => {
@@ -2948,7 +2966,7 @@
     renderAll();
     registerClickHandlers();
     registerSettingHandlers();
-    registerSwipeHandlers();
+    registerControlHandlers();
     registerKeyboardHandler();
     registerSystemHandlers();
   }
